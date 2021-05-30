@@ -1,4 +1,7 @@
 #!/bin/bash
+env | grep COMPOSE_INTERACTIVE_NO_CLI
+# shellcheck disable=SC2034
+COMPOSE_INTERACTIVE_NO_CLI=0
 echo "Waiting mongo db initialization..."
 sleep 20
 echo "Stating process config mongodb servers"
