@@ -1,6 +1,4 @@
 #!/bin/bash
-# shellcheck disable=SC2046
-unalias $(alias | grep winpty | cut -d"=" -f1 | cut -d" " -f2)
 echo "Waiting mongo db initialization..."
 sleep 20
 echo "Stating process config mongodb servers"
@@ -13,4 +11,4 @@ sleep 20
 echo "Stating process config mongodb routers"
 docker-compose exec -T router01 sh -c "mongo < /scripts/init-router.js"
 echo "Stating process enable mongo db and collections"
-docker-compose exec  -T router01 sh -c "mongo < /scripts/enable.js"
+docker-compose exec -T router01 sh -c "mongo < /scripts/enable.js"
