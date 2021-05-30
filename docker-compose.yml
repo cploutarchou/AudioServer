@@ -9,9 +9,6 @@ services:
       - 27017:27017
     volumes:
       - ./scripts/mongo:/scripts
-    networks:
-      audioserver-dev-env:
-        ipv4_address: 172.21.0.11
   router02:
     image: mongo:4.4
     container_name: router-02
@@ -20,11 +17,9 @@ services:
       - ./scripts/mongo:/scripts
     ports:
       - 27018:27017
-    networks:
-      audioserver-dev-env:
-        ipv4_address: 172.21.0.12
     links:
       - router01
+
 
   ## Config Servers
   configsvr01:
