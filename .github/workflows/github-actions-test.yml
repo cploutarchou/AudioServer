@@ -1,17 +1,40 @@
-name: GitHub Actions Demo
-on: [push]
+name: docker-compose-actions-workflow
+on: push
 jobs:
-  Explore-GitHub-Actions:
+  create-envfile:
+    runs-on: ubuntu-18.04
+    steps:
+      - name: Make envfile
+        uses: SpicyPizza/create-envfile@v1
+        with:
+          ENV_TYPE: dev
+          DEBUG: True
+          SECRET_KEY: sample_secret
+          UPLOADS_DIR: uploads
+
+          EMAIL_USERNAME: test@example.com
+          EMAIL_PASSWORD: test_password
+          EMAIL_HOST: test.com
+          EMAIL_PORT: 25
+          EMAIL_SSL_SUPPORT: True
+          EMAIL_FROM: test@example.com
+
+          MONGODB_HOST: 172.21.0.11
+          MONGODB_PORT: 27017
+          MONGODB_DB: AudioServer
+          MONGODB_CONNECT: False
+          directory: AudioServer/AudioServer/.env
+          file_name: .env
+  test:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
-      - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
-      - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
-      - name: Check out repository code
-        uses: actions/checkout@v2
-      - run: echo "💡 The ${{ github.repository }} repository has been cloned to the runner."
-      - run: echo "🖥️ The workflow is now ready to test your code on the runner."
-      - name: List files in the repository
-        run: |
-          ls ${{ github.workspace }}
-      - run: echo "🍏 This job's status is ${{ job.status }}."
+      - uses: actions/checkout@v2
+      - name: Build the stack
+        run: docker-compose up -d
+      - name: Test building application
+        run: docker-compose build
+      - name: Test Create app infrastructure
+        run: docker-compose up -d
+      - name: Initiate mongo cluster
+        run: ./scripts/init.sh
+
